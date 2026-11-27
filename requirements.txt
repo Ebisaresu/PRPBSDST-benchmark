@@ -1,0 +1,4 @@
+# Dependencies of generate_instances.py
+# (tested with Python 3.11, numpy 2.4.6, highspy 1.16.0)
+numpy>=1.24
+highspy>=1.16
