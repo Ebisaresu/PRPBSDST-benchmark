@@ -1,18 +1,9 @@
-# TODO: 著者・題目・DOI を記入してください (https://citation-file-format.github.io/)
+# TODO: 著者・公開日を記入してください (https://citation-file-format.github.io/)
 cff-version: 1.2.0
-message: "If you use these instances, please cite the paper below."
+message: "If you use these instances, please cite them as below."
 title: "PRPBSDST Benchmark Instances"
 version: "1.0"
 date-released: "TODO: YYYY-MM-DD"
 authors:
   - family-names: "TODO"
     given-names: "TODO"
-preferred-citation:
-  type: article
-  title: "TODO: paper title"
-  authors:
-    - family-names: "TODO"
-      given-names: "TODO"
-  journal: "TODO"
-  year: TODO
-  doi: "TODO"

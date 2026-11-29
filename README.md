@@ -1,8 +1,6 @@
 # PRPBSDST Benchmark Instances
 
-Benchmark instances, their generator, and reference results for the production-routing problem with backorders and sequence-dependent setup times (PRPBSDST) used in the computational experiments of:
-
-> **TODO:** full problem name, paper citation (authors, title, journal, year, DOI), and the DOI of this dataset.
+Benchmark instances, their generator, and reference results for the production-routing problem with backorders and sequence-dependent setup times (PRPBSDST).
 
 [日本語版 README](README.ja.md)
 

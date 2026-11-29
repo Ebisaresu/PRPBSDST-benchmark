@@ -11,7 +11,7 @@ PRPDataGenerator_VehicleIndex) と同じ乱数列・同じ規則でパラメー�
     AP は最適値だけを使うので、最適解が複数あっても R は変わらない。
 
 使い方:
-    python generate_instances.py                      # 論文の 625 インスタンスを instances/ に出力
+    python generate_instances.py                      # 既定の 625 インスタンスを instances/ に出力
     python generate_instances.py --jobs 6             # 6 プロセスで並列に生成
     python generate_instances.py --seeds 1 --items 5 --periods 5 --customers 10
     python generate_instances.py --out my_dir
@@ -33,11 +33,11 @@ import numpy as np
 
 GENERATOR_VERSION = "1.0"
 
-# 論文の数値実験の設定
-PAPER_SEEDS = [1, 2, 3, 4, 5]
-PAPER_ITEMS = [5, 10, 15, 20, 25]        # μ: 品目数
-PAPER_PERIODS = [5, 10, 15, 20, 25]      # t: 期間数
-PAPER_CUSTOMERS = [10, 20, 30, 40, 50]   # n: 顧客数
+# 既定のインスタンス設定 (5 シード × 5^3 規模 = 625 個)
+DEFAULT_SEEDS = [1, 2, 3, 4, 5]
+DEFAULT_ITEMS = [5, 10, 15, 20, 25]        # μ: 品目数
+DEFAULT_PERIODS = [5, 10, 15, 20, 25]      # t: 期間数
+DEFAULT_CUSTOMERS = [10, 20, 30, 40, 50]   # n: 顧客数
 
 # 生成の定数 (元の実装の既定値)
 GRID_SIZE = 100.0   # 顧客を配置する正方形の一辺
@@ -147,10 +147,10 @@ def _generate_task(task):
 
 def main(argv: List[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="PRPBSDST ベンチマークインスタンスを生成する")
-    p.add_argument("--seeds", type=int, nargs="+", default=PAPER_SEEDS)
-    p.add_argument("--items", type=int, nargs="+", default=PAPER_ITEMS)
-    p.add_argument("--periods", type=int, nargs="+", default=PAPER_PERIODS)
-    p.add_argument("--customers", type=int, nargs="+", default=PAPER_CUSTOMERS)
+    p.add_argument("--seeds", type=int, nargs="+", default=DEFAULT_SEEDS)
+    p.add_argument("--items", type=int, nargs="+", default=DEFAULT_ITEMS)
+    p.add_argument("--periods", type=int, nargs="+", default=DEFAULT_PERIODS)
+    p.add_argument("--customers", type=int, nargs="+", default=DEFAULT_CUSTOMERS)
     p.add_argument("--out", type=Path, default=Path(__file__).resolve().parent / "instances")
     p.add_argument("--jobs", type=int, default=1, help="並列に生成するプロセス数 (HiGHS は各プロセス 1 スレッドで動く)")
     args = p.parse_args(argv)
